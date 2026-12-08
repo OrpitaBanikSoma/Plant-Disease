@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corn Disease Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Welcome to Corn Disease Classification</h1>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="image" id="file" required>
+            <label for="file">Choose Corn Leaf</label><br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if label %}
+        <div class="result-section">
+            <!-- Uploaded Image -->
+            <div class="image-box">
+                <h3>Uploaded Image</h3>
+                <img src="/{{ image }}" alt="Uploaded Corn Leaf">
+            </div>
+
+            <!-- Prediction Image + Label -->
+            <div class="prediction-box">
+                <h3>Prediction Result</h3>
+                <img src="/{{ image }}" alt="Predicted Image">
+                <p>{{ label }}</p>
+            </div>
+        </div>
+
+        <div class="back-btn">
+            <a href="/" class="btn">🔙 Back</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
